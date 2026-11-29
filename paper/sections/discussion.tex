@@ -3,7 +3,7 @@
 
 \subsection{The rescue improves tolerance to independent errors}
 
-The main result shows that redesigning the final few layers can make an Advanced LIGO-style mirror more tolerant to independent thickness errors. When we redesigned top 4 layers and made perfect measurements, the median tolerable error increased from 1.14\% to 1.71\%. This is about a 1.4-fold increase. This improvement appeared in 30 of the 32 designs. The 95\% interval for the ratio was 1.36--1.56.
+The main result shows that redesigning the final few layers can make an Advanced LIGO-style mirror more tolerant to independent thickness errors. When we redesigned the top 4 layers with perfect measurements, the median tolerable error increased from 1.14\% to 1.71\%, about a 1.4-fold increase (95\% interval of the ratio: 1.36--1.56). This improvement appeared in 30 of the 32 designs.
 
 We verified this result with several checks. The result remained unchanged when we removed the three exploratory designs, when we changed the pass threshold from 95\% to 90\%, and when we repeated the simulation with a second set of mirrors. This makes it unlikely that the result came from one unusually good design or one particular set of random errors.
 
@@ -21,7 +21,7 @@ Our results show a clear relationship between deposition error and measurement e
 
 This makes sense because the optimization trusts the measurements. When measurement error is small, the measured thicknesses give us a useful picture of the coating that has already been made. The algorithm can then choose final layer thicknesses to compensate for the actual deposition errors. When measurement error becomes large, the algorithm may instead respond to measurement noise. It can change the final layers in the wrong direction and make a passing mirror fail.
 
-Our results also show why a single tolerable-error value does not describe every situation. At 2\% measurement error, the tolerable-error analysis showed a strong decline because it includes small deposition errors, where most mirrors would already pass without rescue. At a fixed 2\% deposition error, however, the rescue was closer to neutral: it saved 547 mirrors and broke 609. These findings are not contradictory. They describe different parts of the error range. Whether the rescue is useful therefore depends partly on the normal accuracy of the coating process.
+Our results also show why a single tolerable-error value does not describe every situation. At 2\% measurement error, the tolerable-error analysis showed a strong decline because it includes small deposition errors, where most mirrors would already pass without rescue. At a fixed 2\% deposition error, however, the rescue was closer to neutral: it saved 547 mirrors and broke 609. Both findings are true; they describe different parts of the error range. Whether the rescue is useful therefore depends partly on the normal accuracy of the coating process.
 
 We further tested whether the damage at 2\% measurement error came mainly from applying rescue to every mirror. A selective method was tested in which rescue was used only when the measured coating was predicted to fail. This reduced the number of designs that performed very poorly at the smallest deposition error. However, it still performed worse than no rescue for more designs than it helped. The reason is that the decision to rescue also depends on imperfect measurements. A mirror may be incorrectly judged as failing or passing. Selective rescue alone cannot solve the problem when the measurements are too inaccurate.
 
@@ -29,7 +29,7 @@ For a real coating process, the important question is therefore whether the moni
 
 \subsection{Quiet designs and manufacturing reliability}
 
-The study also examined whether rescue could make quieter coating designs as reliable as designs with higher thermal noise. This matters because the coating design must balance two goals: low thermal noise and reliable optical performance.
+The study also examined whether rescue could make quieter coating designs as reliable as designs with higher thermal noise. The reason is that the coating design must balance two goals: low thermal noise and reliable optical performance.
 
 Without rescue, the quieter designs were generally more fragile. Their median tolerable error was 1.00\%, compared with 1.31\% for the noisier group. With perfect measurement, rescue raised the quiet group's median tolerable error to 1.56\%, higher than the noisier group's value without rescue. In principle, this means that a quieter design could become a realistic option without requiring the same level of deposition accuracy.
 
@@ -39,11 +39,11 @@ This means the method does not remove the trade-off between thermal noise and ma
 
 \subsection{Shared errors require a different correction}
 
-The rescue was much less effective against shared errors. In this model, all layers receive the same relative thickness error. Unlike independent errors, these changes do not partly cancel across the coating. Instead, they shift the whole stack in the same direction.
+The rescue was much less effective against shared errors. In this model, all layers receive the same relative thickness error, so nothing cancels across the coating: the whole stack shifts in the same direction.
 
 At 1\% shared error, redesigning four layers improved the median pass rate, but no design reached the required 95\% pass rate. Redesigning more layers improved the result further. With up to 12 layers redesigned, the median pass rate increased from 75.5\% to 88\%, but only two of the 32 designs reached 95\%.
 
-This suggests that the main problem is not simply that four layers are too few. A shared error changes the optical behavior of the whole stack. The final layers can adjust the light reflected from the layers below, but they cannot fully reverse the shift caused by changing the thickness of the entire coating. A global optimizer also gave a similar result, suggesting that the limitation is not only caused by the local optimization method.
+So the number of layers is not the main problem. A shared error changes the optical behavior of the whole stack. The final layers can adjust the light reflected from the layers below, but they cannot fully reverse the shift caused by changing the thickness of the entire coating. A global optimizer gave a similar result, so the limit does not come from the local optimizer either.
 
 This finding is important when considering the Advanced LIGO end-mirror problem. The reported problem involved a systematic thickness error that left the infrared transmission within its required range but increased the green transmission by about an order of magnitude. Our shared-error model suggests that redesigning the final layers could provide some correction, but would not reliably bring the mirrors back to the required pass rate.
 
@@ -57,13 +57,13 @@ The rescue did not produce a meaningful increase in thermal noise. Across all 32
 
 This is expected to some extent because the rescue changes only a few layers in a 40-layer coating, so its effect on the total coating noise is limited. More importantly, the optimization does not appear to gain manufacturing tolerance by simply adding more of the higher-loss material.
 
-This result is encouraging because any practical rescue method must preserve the low thermal noise required for gravitational-wave detection. However, the small change in noise should not be interpreted as meaning that thermal noise is irrelevant to the optimization. The result applies to the materials, coating structure, and noise model used here. Other coating designs may behave differently.
+This is important, since a rescue method that raised thermal noise would be of little use for gravitational-wave detection. The result applies to the materials, coating structure and noise model used here; other coating designs may behave differently.
 
 \subsection{Practical meaning and future work}
 
 Taken together, our results suggest that the rescue method could be useful for reducing the effect of random layer-to-layer thickness errors. It requires an additional calculation after measuring the deposited layers, but does not require a new coating machine. It may also allow some designs with lower thermal noise to be used without requiring extremely tight deposition control.
 
-However, the method is not a general solution to coating errors. It depends on accurate measurements, and works best against independent errors. It provides only limited correction for shared errors. The results also show that the number of layers redesigned matters. However, we have not established the best number across the full range of conditions yet.
+The method does not fix every kind of coating error. It depends on accurate measurements, works best against independent errors, and gives only limited correction for shared errors. The number of redesigned layers also makes a difference, and we have not yet found the best number across the full range of conditions.
 
 Several steps are needed before the method can be considered for an actual coating process. First, the measurement accuracy and the pattern of measurement errors in real coating machines must be studied. Particularly, measurement errors may be correlated between layers or may build up during a coating run. Second, the method should be tested with mixed error models that include both independent and shared errors. Third, future simulations should include refractive-index errors, material dispersion, absorption, and uneven layer thickness across the mirror.
 
