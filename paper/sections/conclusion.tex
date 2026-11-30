@@ -1,10 +1,8 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Our study demonstrates that redesigning the final layers of an Advanced LIGO-style mirror coating can improve its tolerance to random thickness errors. When we redesigned the top four layers using perfect measurements, the median tolerable error across 32 designs increased from 1.14\% to 1.71\%, about a 1.4-fold improvement. The rescue improved 30 of the 32 designs. The change in thermal noise was negligible. Tests with six and eight redesigned layers showed that there is room for further improvement.
+Redesigning the final layers of an Advanced LIGO-style coating, after measuring the layers already deposited, made the median design tolerate about 1.4 times larger random thickness errors (1.14\% to 1.71\%), improved 30 of 32 designs, and left thermal noise unchanged. It needs no new coating machine, only one extra calculation, and redesigning six or eight layers instead of four did better still.
 
-However, the method depends strongly on measurement accuracy. It worked best when the deposited layers were measured more accurately than they were made. When measurement error became as large as the deposition error, the rescue no longer helped, and when it was larger, the rescue did harm. Using it only on mirrors predicted to fail could not solve this problem completely.
+Two conditions limit it. The layers must be measured more accurately than they are deposited: when the measurement error reached the deposition error the rescue stopped helping, and beyond that it did harm, even when used only on mirrors predicted to fail. And it cannot fix systematic errors shared by all layers; at 1\% shared error, even twelve redesigned layers brought only two of 32 designs to a 95\% pass rate.
 
-The method was also much less effective against shared errors, where all layers become too thick or too thin by a similar amount. At 1\% shared error, even after redesigning up to 12 layers, only two of the 32 designs reached a 95\% pass rate. Such errors may require correcting the deposition process itself rather than redesigning only the final layers.
-
-In short, the rescue can reduce the effect of random layer-to-layer thickness errors while keeping thermal noise nearly unchanged. Whether it is useful in a real process depends on how accurately the coating can be measured and on knowing which type of error is present. Tests on real coating runs are the next step.
+Before the method can be used on real coatings, it needs testing with realistic, correlated measurement errors, with mixed error models, and with index errors, dispersion and absorption, and finally on real coating runs. For systematic errors, recalibrating the deposition rate from the measured layers looks like the more promising route.
