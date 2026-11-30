@@ -75,7 +75,8 @@ git status          # anything listed as modified differs from our results
 | Re-analysis of existing results (below coding, families, effect sizes, 90% threshold, proxy vs full noise) | `python3 scripts/revision_reanalysis.py` | `results/revision/reanalysis.txt` | ~1 min |
 | Gated rule, k sweep, global optimizer | `python3 scripts/revision_gated_k.py` | `results/revision/gated_k.txt` | seconds |
 | Measurement levels, second seed | `python3 scripts/revision_meas_seed.py` | `results/revision/meas_seed.txt` | seconds |
-| Figures 1-4 | `python3 scripts/make_population_figures.py` | `paper/figures/`, every plotted number in `figure_values.txt` | seconds |
+| Figure 1 (rescue example) | `python3 scripts/make_rescue_example.py` | `paper/figures/fig_rescue_example.*` | about a minute |
+| Figures 2-5 | `python3 scripts/make_population_figures.py` | `paper/figures/`, every plotted number in `figure_values.txt` | seconds |
 | Paper PDF | `cd paper && latexmk -pdf main.tex` | `paper/main.pdf` | seconds |
 
 ## 5. Where each number in the paper comes from
@@ -119,7 +120,7 @@ its own with `rescue.trial()`.
   be regenerated. The other 29 regenerate from their seeds.
 - Exact agreement of the numbers needs the pinned versions (Section 2).
   Figure files and timing lines in logs differ from run to run.
-- Figure 4 (failure modes) and the four checks on E1 and E3 use their own random
+- Figure 5 (failure modes) and the four checks on E1 and E3 use their own random
   seeds, set in their scripts (`day7_failures.py`, `day6_*.py`), not the seeding
   scheme of the main runs.
 

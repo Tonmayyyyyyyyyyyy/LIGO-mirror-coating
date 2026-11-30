@@ -56,6 +56,7 @@ python3 scripts/revision_meas_seed.py > results/revision/meas_seed.txt
 
 echo "== 8. Figures (seconds)"
 python3 scripts/make_population_figures.py
+python3 scripts/make_rescue_example.py
 
 echo "== 9. Paper"
 cd paper && latexmk -pdf -interaction=nonstopmode -quiet main.tex && cd ..
