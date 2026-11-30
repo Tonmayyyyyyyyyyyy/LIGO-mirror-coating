@@ -1,4 +1,5 @@
 \section{Methods}
+\label{sec:methods}
 
 All simulations were written in Python and use OptimalBragg~\cite{Venugopalan2024}, NumPy~\cite{Harris2020}, SciPy~\cite{Virtanen2020} and Matplotlib~\cite{Hunter2007}.\footnote{Python 3.13, OptimalBragg 1.0.2, NumPy 2.5.3, SciPy 1.18.1, Matplotlib 3.11.2.} The code, the 32 coating designs, all simulation outputs and the scripts behind every number and figure are in a public repository~\cite{Repo}. Its guide \texttt{REPRODUCE.md} lists the exact package versions, every optimizer setting and random seed, and the reasons for minor choices that are only stated here; one script re-runs the whole study in about eleven hours on a two-core computer.
 
@@ -62,7 +63,15 @@ with each new thickness between 0.5 and 1.5 times its planned value.
 \item Deposit layers 4 to 0 with the new thicknesses and the errors drawn in step~1.
 \item Judge the finished mirror on its \emph{true} thicknesses with Eq.~\eqref{eq:pass}.
 \end{enumerate}
-The control is the same mirror made as designed ($k = 0$ rescued layers). Unlike the design cost, the rescue cost penalizes $T_{1064}$ on both sides of 5~ppm, to bring the mirror back to the middle of the window, and its noise weight is ten times smaller, so that it mainly breaks ties. Changing that weight to 0 or 0.5 changed pass rates by less than 1 percentage point in a test on one design. The re-optimization uses L-BFGS-B~\cite{Byrd1995}, a fast local method (a few seconds per rescue), started from three points; Sec.~\ref{sec:checks} compares it with a global optimizer.
+Figure~\ref{fig:example} shows one rescued mirror. The control is the same mirror made as designed ($k = 0$ rescued layers). Unlike the design cost, the rescue cost penalizes $T_{1064}$ on both sides of 5~ppm, to bring the mirror back to the middle of the window, and its noise weight is ten times smaller, so that it mainly breaks ties. Changing that weight to 0 or 0.5 changed pass rates by less than 1 percentage point in a test on one design. The re-optimization uses L-BFGS-B~\cite{Byrd1995}, a fast local method (a few seconds per rescue), started from three points; Sec.~\ref{sec:checks} compares it with a global optimizer.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_rescue_example.pdf}
+\caption{The rescue on one simulated mirror of design E3 (independent errors, $\sigma = 2\%$, perfect measurement, $k = 4$). (a)~The 40-layer coating drawn to scale; darker bands are Ti:Ta$_2$O$_5$ and lighter bands SiO$_2$. Layers 39--5 are deposited and measured, layers 1--4 are re-designed, and the cap (layer 0) is not changed. (b)~Thickness of each layer relative to its design value: circles for the mirror made as designed, squares for the four rescued layers. (c, d)~Transmission near 1064~nm and 532~nm for the design, for this mirror made as designed, and for the same mirror rescued. Shaded bands are the pass windows of Eq.~\eqref{eq:pass}; dotted lines mark the two wavelengths. Made as designed, the mirror transmits 4.16\% at 532~nm and fails. Rescued, it transmits 2.78\% and passes, and $T_{1064}$ stays near 5~ppm (4.92 and 4.96~ppm).}
+\label{fig:example}
+\end{figure}
+
 
 The number of rescued layers, $k = 4$, was chosen before the population existed, from a test on E3 in which $k = 2$, 4 and 6 gave similar tolerable errors. E3 is one of the sturdiest designs, so this test was weak; we therefore also ran $k = 2$--12 on all designs (Sec.~\ref{sec:kres}). Every mirror is rescued, including mirrors that would have passed. Because this can harm good mirrors, we also tested a \emph{gated} rule: the mirror is rescued only if its measured layers, finished on paper with the planned top layers, would fail Eq.~\eqref{eq:pass}.
 
