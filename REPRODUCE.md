@@ -122,3 +122,47 @@ its own with `rescue.trial()`.
 - Figure 4 (failure modes) and the four checks on E1 and E3 use their own random
   seeds, set in their scripts (`day7_failures.py`, `day6_*.py`), not the seeding
   scheme of the main runs.
+
+## 8. Settings and minor choices not spelled out in the paper
+
+The paper's Methods states every choice that can change a result. This section
+records the rest, so that nothing has to be guessed.
+
+**Coating model.** Quarter-wave thicknesses at 1064 nm: 129.1 nm (tantala),
+183.4 nm (silica); the half-wave cap is 366.9 nm and is the same in every design
+and every rescue. A quarter-wave stack transmits 2.2 ppm (40 layers), 4.4 ppm
+(38) and 8.9 ppm (36) at 1064 nm (`results/checks/layer_count.txt`). Substrate
+temperature 295 K. The transfer-matrix code agrees with the textbook reflectance
+of a single quarter-wave layer on silica to better than 1e-6.
+
+**Design cost.** Logarithms are used because the two transmissions differ by four
+orders of magnitude, so a 20% error costs the same at either wavelength. The
+1064 nm term has the largest weight because its window is the narrowest relative
+to its target; the noise weight is small so that the transmission targets are met
+first. Designs land between 4.46 and 5.55 ppm at 1064 nm.
+
+**Design optimizer.** SciPy differential evolution: population size 8, at most
+400 generations, tolerance 1e-10, Sobol initialization, final polish; only the
+seed changes between designs (`scripts/make_designs.py`). Thirty seeds were set
+by computing time.
+
+**Rescue.** The 0.5-1.5x thickness limits are narrower than the design bounds
+because the rescue corrects an existing design. L-BFGS-B starts from the planned
+thicknesses and from 0.9 and 1.1 times them; the best result is kept. Noise-weight
+check (weights 0, 0.05, 0.5; one design; 200 mirrors; 2% and 3% independent error;
+measurement 0 and 1%): `results/checks/noise_weight_*.csv`, e.g. 88.5%, 88.0%,
+88.0% at 3% error and perfect measurement. Choice of k on E3 (400 mirrors):
+tolerable errors 2.51%, 2.65%, 2.47% for k = 2, 4, 6 (`results/checks/k_choice_rerun.csv`).
+
+**Global optimizer check.** Differential evolution with at most 300 generations,
+population 15, tolerance 1e-10, polish, seed 0; 100 mirrors per case for E1 and
+E3, both error models, sigma = 2% and 3%, measurement 0 and 1% (16 cases).
+
+**Statistics.** Parametric bootstrap with 2000 draws, seed 0; changing the seed
+moves the range limits by at most 0.1%. Bootstrap interval of the median gain:
+2000 resamples of the 32 designs, seed 0. The per-mirror outcomes for the McNemar
+tests come from a re-run of independent 2% and shared 1%, which reproduced the
+stored pass rates exactly. The two noise groups are split at the largest gap
+between neighbouring noise-proxy values.
+
+**Random numbers.** See Section 6.
