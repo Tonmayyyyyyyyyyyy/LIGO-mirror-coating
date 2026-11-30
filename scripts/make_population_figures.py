@@ -95,7 +95,7 @@ ax.set_xlabel("Deposition error per layer (%, standard deviation)")
 ax.set_ylabel("Mirrors that pass (%)")
 ax.set_ylim(40, 101)
 ax.set_xlim(0, 3.1)
-ax.set_title("The typical design (median of 32; bands: middle half of designs)",
+ax.set_title("Median of 32 designs (bands: middle half of designs)",
              loc="left", fontsize=9, color=INK)
 save(fig, "fig1_typical_design")
 
@@ -157,7 +157,7 @@ for ax, (title, d) in zip(axes, cases):
     ax.scatter(np.ones_like(b), b, s=14, color=ORANGE, marker="s", zorder=2)
     ma, mb = np.median(a), np.median(b)
     ax.plot([0, 1], [ma, mb], color=INK, lw=2.2, zorder=3)
-    ax.text(1.08, mb, f"median\n{ma:.0f}% → {mb:.0f}%", va="center", fontsize=7.5, color=INK)
+    ax.text(1.08, mb, f"median\n{ma:.1f}% → {mb:.1f}%", va="center", fontsize=7.5, color=INK)
     ax.set_xticks([0, 1], ["no\nrescue", "rescue"])
     ax.set_xlim(-0.3, 1.9)
     ax.set_title(title, fontsize=8.5, color=INK, loc="left")
