@@ -2,7 +2,7 @@
 
 \subsection{Median over the designs}
 
-We first compared the pass rates of the 32 designs under independent deposition errors. Each point is based on 200 simulated mirrors, and the rescue re-designed the top four layers, with perfect measurement or with measurement errors of 1\% and 2\%. Figure~\ref{fig:typical} shows the median pass rate over the 32 designs as the deposition error grows; the shaded bands show the middle half of the designs.
+Figure~\ref{fig:typical} shows the median pass rate of the 32 designs as the independent deposition error grows, without rescue and with the top four layers rescued; the bands show the middle half of the designs.
 
 Without rescue, the median pass rate was 99\% at $\sigma = 1\%$, 76\% at 2\%, and 49\% at 3\%. With rescue and perfect measurement, these rose to 100\%, 92\% and 67\%.
 
@@ -20,7 +20,7 @@ With 2\% measurement error the picture changed. The median pass rate was only 93
 
 For each design we found the tolerable error, the deposition error at which the pass rate falls to 95\%, with and without rescue (Fig.~\ref{fig:every}, left).
 
-Without rescue, the median tolerable error was 1.14\%, with the middle half of the designs between 0.96\% and 1.48\%. With rescue and perfect measurement, the median rose to 1.71\% (middle half 1.52--2.19\%). The rescue raised the tolerable error in 30 of the 32 designs, and in 27 of them the uncertainty ranges did not overlap. A sign test gives $p = 2\times10^{-7}$ for 30 increases and 2 decreases. The median per-design gain was 0.59~pp (95\% interval 0.49--0.67~pp; Wilcoxon $p = 10^{-8}$). Expressed as a ratio, the median gain was a factor of 1.43 (95\% interval 1.36--1.56), and it varied between designs from 0.68 to 2.04.
+Without rescue, the median tolerable error was 1.14\% (middle half 0.96--1.48\%). With rescue and perfect measurement it rose to 1.71\% (1.52--2.19\%), a median per-design gain of 0.59~pp (95\% interval 0.49--0.67~pp), or a factor of 1.43 (1.36--1.56). The rescue raised the tolerable error in 30 of the 32 designs (sign test $p = 2\times10^{-7}$, Wilcoxon $p = 10^{-8}$), clearly in 27 of them; the gain factor ranged from 0.68 to 2.04 across designs.
 
 Two designs did worse after rescue. For S1 the tolerable error fell from 0.96\% to 0.66\%, and the uncertainty ranges did not overlap. For E1 it fell from 0.90\% to 0.86\%, with overlapping ranges.
 
@@ -28,9 +28,9 @@ The result does not depend on the three exploratory designs or on the 95\% thres
 
 Designs that were sturdier without rescue did not clearly gain more from it: the rank correlation was $\rho = 0.30$ ($p = 0.09$; corrected $p = 0.6$).
 
-At a single deposition error of 2\%, the median pass rate rose from 76\% without rescue to 92\% with rescue and perfect measurement. All 32 designs had a higher pass rate after rescue, and the number of designs reaching 95\% went from 1 to 13. A second, independent set of 200 mirrors per design gave the same picture: again all 32 designs improved, with a median gain of 12.5 percentage points against 12.2 for the first set.
+At a single deposition error of 2\%, every one of the 32 designs had a higher pass rate after rescue (median 76\% to 92\%), and the number reaching 95\% went from 1 to 13. A second set of 200 mirrors per design gave the same result, with a median gain of 12.5 percentage points against 12.2 for the first set.
 
-E3 was also scanned separately with 400 mirrors per point. With 200 mirrors its tolerable error rose from 1.79\% to 2.54\%, and with 400 mirrors from 1.69\% to 2.65\%; the uncertainty ranges overlap. E3 is the third sturdiest of the 32 designs, but its gain ratio with 200 mirrors (1.42) is close to the median.
+With 400 instead of 200 mirrors per point, the tolerable error of E3 rose from 1.69\% to 2.65\% (with 200 mirrors: 1.79\% to 2.54\%); the uncertainty ranges overlap.
 
 \begin{figure}[t]
 \centering
@@ -42,9 +42,9 @@ E3 was also scanned separately with 400 mirrors per point. With 200 mirrors its 
 \subsection{Effect of measurement error}
 \label{sec:measres}
 
-Table~\ref{tab:meas} and Fig.~\ref{fig:every} (middle and right) show how measurement error changes the result. With 1\% measurement error, the rescue still raised the tolerable error in 25 designs and lowered it in 7; the median was 1.58\% (median per-design gain 0.36~pp, 95\% interval 0.07--0.48~pp). With 2\% measurement error, it lowered the tolerable error in 25 designs and raised it in 7. For 18 of the 32 designs, the pass rate with rescue was below 95\% even at the smallest deposition error tested, 0.25\%, so the median tolerable error was below 0.25\%.
+Table~\ref{tab:meas} and Fig.~\ref{fig:every} (middle and right) show the effect of measurement error. With 1\% measurement error, the rescue still raised the tolerable error in 25 designs (median 1.58\%; median gain 0.36~pp, 95\% interval 0.07--0.48~pp). With 2\%, it lowered the tolerable error in 25 designs, and 18 designs were already below 95\% at the smallest deposition error, 0.25\%.
 
-At 2\% measurement error the two ways of measuring the effect disagree. The tolerable error is set by small deposition errors, where almost every mirror passes without rescue and the rescue can only do harm. At $\sigma = 2\%$, where there is more to fix, the rescue was roughly neutral: 15 designs had a higher pass rate and 13 a lower one ($p = 0.85$), and mirror by mirror it saved 547 mirrors and broke 609. With a 90\% threshold the tolerable error fell in 19 designs and rose in 13 ($p = 0.4$). With perfect measurement, by contrast, the rescue saved 848 mirrors and broke 38, and was significantly better for 28 designs after correction for multiple tests and significantly worse for none. With 1\% measurement error it saved 759 and broke 190 (25 designs better, 1 worse).
+At 2\% measurement error the two ways of measuring the effect disagree. The tolerable error is set at small deposition errors, where almost every mirror passes without rescue and the rescue can only do harm. At $\sigma = 2\%$, where there is more to fix, the rescue was roughly neutral (15 designs better, 13 worse, $p = 0.85$; mirror counts in Table~\ref{tab:meas}), and with a 90\% threshold the tolerable error fell in 19 designs and rose in 13 ($p = 0.4$).
 
 \begin{table}[t]
 \centering
@@ -63,7 +63,7 @@ error & median (middle half) & lowered (clear) & $p$ & broken & worse \\
 \end{tabular}
 \end{table}
 
-To find where the rescue stops helping, we added measurement errors of 0.5\% and 1.5\% (Table~\ref{tab:thresh}). The answer depends on the deposition error. At $\sigma = 1\%$, the rescue helped with measurement errors up to 0.5\%, was neutral at 1\%, and did harm from 1.5\%. At $\sigma = 2\%$, it helped up to 1.5\% and was neutral at 2\%. At $\sigma = 0.25\%$ and 0.5\%, where nearly every mirror passes anyway, any measurement error of 1\% or more did harm. In every case the rescue helped clearly only when the measurement error was smaller than the deposition error. At the points where we repeated the runs with a second set of mirrors, the counts agreed within a few designs (Sec.~\ref{sec:checksres}).
+Table~\ref{tab:thresh} shows where the rescue stops helping. It helped clearly only when the measurement error was smaller than the deposition error: at $\sigma = 2\%$ up to 1.5\% measurement error, and at $\sigma = 1\%$ up to 0.5\%. At $\sigma = 0.25\%$ and 0.5\%, where nearly every mirror passes anyway, any measurement error of 1\% or more did harm. Where we repeated the runs with a second set of mirrors, the counts agreed within a few designs (Sec.~\ref{sec:checksres}).
 
 \begin{table}[t]
 \centering
@@ -83,7 +83,7 @@ Deposition error $\sigma$ & 0\% & 0.5\% & 1\% & 1.5\% & 2\% \\
 \end{tabular}
 \end{table}
 
-Part of the harm comes from rescuing every mirror, including mirrors that would have passed. With the gated rule, which rescues only mirrors whose measurements predict a failure, the median tolerable error at 2\% measurement error was 0.93\% instead of below 0.25\%, and 9 designs were ``below'' instead of 18. It was still lower than without rescue (1.14\%): it fell in 21 designs and rose in 10 (Wilcoxon $p = 0.001$). With measurements this poor, the gate itself makes mistakes. It flags good mirrors as failing and rescues them into failure; at $\sigma = 0.25\%$ the median pass rate with the gated rule was 97\%, and one design fell to 72\%. With better measurement, gating gave up part of the gain. Its median tolerable error was 1.59\% with perfect measurement (always rescuing: 1.71\%) and 1.29\% with 1\% measurement error (always rescuing: 1.58\%), because a mirror predicted to pass can still fail once its top layers are deposited with their own errors.
+Part of the harm comes from rescuing mirrors that would have passed. The gated rule, which rescues only mirrors whose measurements predict a failure, raised the median tolerable error at 2\% measurement error from below 0.25\% to 0.93\% and halved the number of ``below'' designs (18 to 9). It was still worse than no rescue (1.14\%): 21 designs got worse and 10 better (Wilcoxon $p = 0.001$). With measurements this poor, the gate itself misjudges good mirrors; at $\sigma = 0.25\%$ the median pass rate with gating was 97\%, and one design fell to 72\%. With better measurement, gating gave up part of the gain (1.59\% against 1.71\% at perfect measurement, 1.29\% against 1.58\% at 1\%), because a mirror predicted to pass can still fail once its own top layers are deposited.
 
 Sturdier designs lost less when measurement got worse. The rank correlation between a design's tolerable error without rescue and its loss in tolerable error from 0\% to 2\% measurement error was $\rho = -0.52$ ($p = 0.002$; corrected $p = 0.02$). This value depends on how ``below'' is entered: with 0.25\% instead of 0 it is $\rho = -0.42$ ($p = 0.02$). At the single deposition error of 2\%, the same correlation, using pass rates, was $\rho = -0.87$ (corrected $p = 10^{-9}$).
 
@@ -91,17 +91,17 @@ Sturdier designs lost less when measurement got worse. The rank correlation betw
 
 Without rescue, designs with lower thermal noise tolerated smaller deposition errors: the rank correlation between the noise proxy and the tolerable error was $\rho = 0.67$ ($p = 3\times10^{-5}$; corrected $p = 0.0004$). Much of this correlation comes from the gap between the two noise groups described in Methods. Within the quiet group the correlation was strong ($\rho = 0.72$); within the noisy group it was weak and not significant ($\rho = 0.26$, $p = 0.37$).
 
-Without rescue, the median tolerable errors of the quiet group (18 designs) and the noisy group (14 designs) were 1.00\% and 1.31\%. With rescue and perfect measurement they rose to 1.56\% and 2.09\%, raising the tolerable error in 17 of 18 quiet designs and 13 of 14 noisy ones. The rescued quiet designs therefore tolerated more error than the noisy designs without rescue. With 1\% measurement error, the quiet group fell to 1.05\%, while the noisy group kept 1.86\%. With 2\% measurement error, 14 of the 18 quiet designs were ``below'', against 4 of the 14 noisy designs; the noisy group's median was 1.33\%.
+The median tolerable errors of the quiet group (18 designs) and the noisy group (14 designs) were 1.00\% and 1.31\% without rescue, and 1.56\% and 2.09\% with rescue at perfect measurement; the rescue helped 17 of 18 quiet and 13 of 14 noisy designs. Rescued quiet designs therefore tolerated more error than noisy designs without rescue. At 1\% measurement error the quiet group fell to 1.05\% while the noisy group kept 1.86\%; at 2\%, 14 of 18 quiet designs were ``below'', against 4 of 14 noisy ones.
 
 \subsection{Shared deposition errors}
 
 So far each layer had its own error. With a shared error, all 40 layers are off by the same fraction. Table~\ref{tab:shared} and Fig.~\ref{fig:shared} compare the two cases.
 
-At 1\% shared error, the median pass rate without rescue was 66\%. With rescue it rose to 76\% with perfect measurement, 74\% with 1\% measurement error and 69\% with 2\%. At 2\% shared error, the median was 40.5\% without rescue and 48\%, 46\% and 42\% with rescue. With perfect measurement, the rescue raised the pass rate of 31 designs at 1\% shared error and of 29 at 2\%. No design reached a 95\% pass rate: the best after rescue was 91.5\% at 1\% and 56\% at 2\%.
+The rescue raised the pass rate of 31 designs at 1\% shared error and of 29 at 2\%, but by much less than under independent errors (Table~\ref{tab:shared}), and no design reached 95\%: the best after rescue was 91.5\% at 1\% and 56\% at 2\%.
 
 The gain at 1\% shared error is small but consistent. The sign test gives $p = 2\times10^{-8}$. Mirror by mirror, the rescue saved 700 mirrors and broke 29; it was significantly better for 27 designs after correction and significantly worse for none. At 2\% shared error, sturdier designs gained less from the rescue with perfect measurement ($\rho = -0.66$, corrected $p = 0.0005$).
 
-Re-designing more layers helped, but not enough. At 1\% shared error with perfect measurement, the median pass rate was 72.5\% with $k = 2$, 75.5\% with $k = 4$, 79\% with $k = 6$, 83\% with $k = 8$ and 88\% with $k = 12$. Twelve layers did better than four for 31 of the 32 designs, but only 2 designs reached 95\%. A global optimizer did not change this either (Sec.~\ref{sec:checksres}). A shared error scales every layer by the same factor, which shifts the whole spectrum of the coating in wavelength. The top layers can change the phase of the light reflected from the stack beneath them, but they cannot shift that stack's spectrum back, so a few layers can only partly undo the error.
+Re-designing more layers helped, but not enough. At 1\% shared error the median pass rate rose from 75.5\% with $k = 4$ to 88\% with $k = 12$ (Table~\ref{tab:k}); twelve layers did better than four for 31 of the 32 designs, but only 2 designs reached 95\%. A global optimizer did not change this either (Sec.~\ref{sec:checksres}). A shared error scales every layer by the same factor, which shifts the whole spectrum of the coating in wavelength. The top layers can change the phase of the light reflected from the stack beneath them, but they cannot shift that stack's spectrum back, so a few layers can only partly undo the error.
 
 \begin{table}[t]
 \centering
@@ -113,8 +113,8 @@ Re-designing more layers helped, but not enough. At 1\% shared error with perfec
  & No rescue & Rescue, meas.\ 0 / 1 / 2\% & Raised & Best after rescue & Reached 95\% \\
 \midrule
 Independent, 2\% & 76\% & 92 / 89 / 78\% & 32 & 99.5\% & 13 \\
-Shared, 1\% & 66\% & 76 / 74 / 69\% & 31 & 91.5\% & 0 \\
-Shared, 2\% & 40.5\% & 48 / 46 / 42\% & 29 & 56\% & 0 \\
+Shared, 1\% & 66\% & 75.5 / 74 / 69\% & 31 & 91.5\% & 0 \\
+Shared, 2\% & 40.5\% & 48 / 46.5 / 42\% & 29 & 56\% & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -129,7 +129,7 @@ Shared, 2\% & 40.5\% & 48 / 46 / 42\% & 29 & 56\% & 0 \\
 \subsection{Number of rescued layers}
 \label{sec:kres}
 
-All results above use $k = 4$. Under independent errors of 2\% with perfect measurement, re-designing more layers helped up to about six to eight (Table~\ref{tab:k}). The median pass rate was 92\% with $k = 4$ and 96\% with $k = 8$, and the number of designs reaching 95\% rose from 13 to 20. With $k = 12$ the median fell back to 93.5\%, although the worst design improved. The best $k$ was 6 for 13 designs, 8 for 7 and 12 for 10. The choice $k = 4$ therefore understates what the rescue can do under independent errors.
+All results above use $k = 4$. Under independent errors of 2\% with perfect measurement, re-designing more layers helped up to six or eight (Table~\ref{tab:k}): the median pass rate rose from 92\% with $k = 4$ to 96\% with $k = 8$, and the number of designs reaching 95\% from 13 to 20. The best $k$ was 6 for 13 designs, 8 for 7, 12 for 10, and 2 and 4 for one design each. The choice $k = 4$ therefore understates what the rescue can do under independent errors.
 
 \begin{table}[t]
 \centering
