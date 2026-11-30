@@ -74,6 +74,13 @@ names = sorted(fine)
 assert len(names) == 32, len(names)
 deps = sorted(fine[names[0]]["k0"])
 
+def _h(x):
+    """Round to the nearest 0.5 (ties up) and drop a trailing .0, as in the text."""
+    import math
+    v = math.floor(x * 2 + 0.5) / 2
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
 # ---- Figure 1: the typical design (median over 32) ----
 fig, ax = plt.subplots(figsize=(5.4, 3.5))
 ax.axhline(95, color=INK2, lw=1, ls=":")
@@ -157,7 +164,7 @@ for ax, (title, d) in zip(axes, cases):
     ax.scatter(np.ones_like(b), b, s=14, color=ORANGE, marker="s", zorder=2)
     ma, mb = np.median(a), np.median(b)
     ax.plot([0, 1], [ma, mb], color=INK, lw=2.2, zorder=3)
-    ax.text(1.08, mb, f"median\n{ma:.1f}% → {mb:.1f}%", va="center", fontsize=7.5, color=INK)
+    ax.text(1.08, mb, f"median\n{_h(ma)}% → {_h(mb)}%", va="center", fontsize=7.5, color=INK)
     ax.set_xticks([0, 1], ["no\nrescue", "rescue"])
     ax.set_xlim(-0.3, 1.9)
     ax.set_title(title, fontsize=8.5, color=INK, loc="left")
